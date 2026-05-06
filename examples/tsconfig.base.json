@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "baseUrl": "..",
+    "paths": {
+      "@farooqarahim/fetchy-ts": ["src/index.ts"],
+      "@farooqarahim/fetchy-ts/retry": ["src/retry/index.ts"],
+      "@farooqarahim/fetchy-ts/sse": ["src/sse/index.ts"]
+    }
+  }
+}

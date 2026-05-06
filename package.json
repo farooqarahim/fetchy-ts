@@ -1,0 +1,95 @@
+{
+  "name": "@farooqarahim/fetchy-ts",
+  "version": "0.1.0",
+  "description": "Edge-first typed fetch pipeline. Zero dependencies, tree-shakeable retries and SSE.",
+  "license": "MIT",
+  "author": "fetchy contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/farooqarahim/fetchy-ts.git"
+  },
+  "homepage": "https://github.com/farooqarahim/fetchy-ts#readme",
+  "bugs": {
+    "url": "https://github.com/farooqarahim/fetchy-ts/issues"
+  },
+  "keywords": [
+    "fetch",
+    "http",
+    "client",
+    "typescript",
+    "edge",
+    "cloudflare-workers",
+    "sse",
+    "retry"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./retry": {
+      "types": "./dist/retry/index.d.ts",
+      "import": "./dist/retry/index.js"
+    },
+    "./sse": {
+      "types": "./dist/sse/index.d.ts",
+      "import": "./dist/sse/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:types": "tsc --noEmit --project tsconfig.type-tests.json",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "typecheck:examples": "tsc -p examples/browser/tsconfig.json --noEmit && tsc -p examples/logging/tsconfig.json --noEmit && tsc -p examples/node-server/tsconfig.json --noEmit && tsc -p examples/sse-chat/tsconfig.json --noEmit && tsc -p examples/workers/tsconfig.json --noEmit",
+    "size": "size-limit",
+    "bench": "vitest bench",
+    "verify:no-deps": "node scripts/verify-no-deps.mjs",
+    "verify:edge-cases": "node scripts/verify-edge-case-coverage.mjs",
+    "verify:performance": "node scripts/verify-performance-budget.mjs",
+    "audit": "npm audit --audit-level=moderate",
+    "ci": "npm run typecheck && npm run lint && npm run test:coverage && npm run test:types && npm run build && npm run typecheck:examples && npm run size && npm run verify:no-deps && npm run verify:edge-cases && npm run verify:performance && npm run audit",
+    "release": "changeset publish",
+    "prepublishOnly": "npm run ci"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.0",
+    "@cloudflare/workers-types": "^4.20260504.1",
+    "@size-limit/preset-small-lib": "^11.0.0",
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "@vitest/coverage-v8": "^4.1.5",
+    "eslint": "^9.0.0",
+    "fast-check": "^3.20.0",
+    "miniflare": "^4.20260430.0",
+    "prettier": "^3.0.0",
+    "size-limit": "^11.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^4.1.5"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
